@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="IBNE.Views.CultosPage"
+    Title="Cultos"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+
+            <Label
+                Text="Nossos Cultos"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="#0B3048"/>
+
+            <Label
+                Text="Confira nossa programação semanal e participe conosco."
+                FontSize="15"
+                TextColor="#666666"/>
+
+            <VerticalStackLayout
+                x:Name="ListaCultos"
+                Spacing="15"/>
+
+            <Label
+                x:Name="MensagemLabel"
+                Text=""
+                FontSize="14"
+                TextColor="#777777"
+                HorizontalTextAlignment="Center"/>
+
+            <!-- YouTube -->
+            <VerticalStackLayout
+                HorizontalOptions="Center"
+                Spacing="10"
+                Margin="0,20,0,15">
+
+                <Label
+                    Text="Acompanhe no YouTube!"
+                    FontSize="18"
+                    FontAttributes="Bold"
+                    TextColor="#0B3048"
+                    HorizontalTextAlignment="Center"/>
+
+                <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    Spacing="8">
+
+                    <HorizontalStackLayout.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Tapped="AbrirYoutube_Tapped"/>
+                    </HorizontalStackLayout.GestureRecognizers>
+
+                    <Image
+                        Source="youtubevermelho.svg"
+                        HeightRequest="80"
+                        WidthRequest="60"
+                        Aspect="AspectFit"/>
+
+                    <Label
+                        Text="YouTube"
+                        FontSize="30"
+                        FontAttributes="Bold"
+                        TextColor="#474544"
+                        VerticalTextAlignment="Center"/>
+
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

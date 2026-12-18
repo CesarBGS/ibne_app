@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "493860491571",
+    "project_id": "ibne-app-7788d",
+    "storage_bucket": "ibne-app-7788d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:493860491571:android:8677c50be0ef882a6c6e46",
+        "android_client_info": {
+          "package_name": "com.companyname.ibne"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyABCSnDbvxCI8LlJRrpZOei5YKAL9uwpwg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,403 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="IBNE.MainPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#0B3048">
+
+    <ContentPage.Resources>
+        <!-- Padronização dos nomes das funções -->
+        <Style x:Key="FuncaoLabel" TargetType="Label">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#0B3048" />
+            <Setter Property="HorizontalTextAlignment" Value="Center" />
+            <Setter Property="VerticalTextAlignment" Value="Center" />
+            <Setter Property="HorizontalOptions" Value="Center" />
+            <Setter Property="HeightRequest" Value="24" />
+            <Setter Property="LineBreakMode" Value="NoWrap" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid
+    RowDefinitions="*,Auto"
+    SafeAreaEdges="Container"
+    BackgroundColor="#F5F2EF">
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <ScrollView Grid.Row="0">
+
+            <VerticalStackLayout Spacing="0">
+
+                <!-- CABEÇALHO COM IMAGEM DE FUNDO -->
+                <Grid HeightRequest="395">
+
+                    <!-- A imagem ocupa todo o cabeçalho, sem cor sólida por cima -->
+                    <Image
+                        Source="novofundo.jpg"
+                        Aspect="AspectFill"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill"
+                        Opacity="1" />
+
+                    <!-- DEGRADÊ PARA TRANSIÇÃO COM O FUNDO DA PÁGINA -->
+                    <Border
+                        StrokeThickness="0"
+                        InputTransparent="True">
+
+                        <Border.Background>
+                            <LinearGradientBrush EndPoint="0,1">
+                                <GradientStop Color="#00F5F2EF" Offset="0.0" />
+                                <GradientStop Color="#66F5F2EF" Offset="0.85" />
+                                <GradientStop Color="#F5F2EF" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Border.Background>
+
+                    </Border>
+
+                    <VerticalStackLayout
+                        Padding="22,25,22,35"
+                        Spacing="25">
+
+                        <!-- LOGO E ESPAÇO PARA ÍCONE DE NOTIFICAÇÕES -->
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <Image
+                                Source="logocompleto.png"
+                                HeightRequest="65"
+                                WidthRequest="240"
+                                Aspect="AspectFit"
+                                HorizontalOptions="Start" />
+
+                            <Button
+                                Grid.Column="1"
+                                Text="⋮"
+                                FontSize="30"
+                                FontAttributes="Bold"
+                                TextColor="#0B3048"
+                                BackgroundColor="#FFFFFF"
+                                CornerRadius="22"
+                                WidthRequest="44"
+                                HeightRequest="44"
+                                Padding="0, -5, 0, 0"
+                                VerticalOptions="Center"
+                                Clicked="OnMenuClicked" />
+
+                        </Grid>
+
+                        <!-- CARROSSEL: PRIMEIRA IMAGEM É A DE BOAS-VINDAS -->
+                        <Border
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 28"
+                            HeightRequest="245"
+                            Padding="0"
+                            BackgroundColor="Transparent">
+
+                            <Grid>
+                                <Grid>
+                                    <!-- CARROSSEL DE IMAGENS -->
+                                    <CarouselView
+                                        x:Name="carousel"
+                                        IndicatorView="indicator"
+                                        Loop="True">
+
+                                        <CarouselView.ItemTemplate>
+                                            <DataTemplate>
+                                                <Image
+                                                Source="{Binding .}"
+                                                Aspect="AspectFill"
+                                                HorizontalOptions="Fill"
+                                                VerticalOptions="Fill" />
+                                            </DataTemplate>
+                                        </CarouselView.ItemTemplate>
+
+                                    </CarouselView>
+
+                                    <!-- INDICADORES -->
+                                    <IndicatorView
+                                    x:Name="indicator"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="End"
+                                    Margin="0,0,0,13"
+                                    IndicatorColor="#AABCC6"
+                                    SelectedIndicatorColor="White"
+                                    IndicatorSize="10" />
+
+                                </Grid>
+
+                            </Grid>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </Grid>
+
+                <!-- MENU PRINCIPAL -->
+                <VerticalStackLayout
+                    Padding="20,30,20,20"
+                    Spacing="18">
+
+                    <Grid
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="Auto,Auto"
+                        ColumnSpacing="13"
+                        RowSpacing="18">
+
+                        <!-- IGREJA -->
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 28"
+                            Padding="8"
+                            HeightRequest="155"
+                            Shadow="{Shadow Brush=#000000, Opacity=0.15, Radius=8, Offset='0,3'}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnIgrejaClicked" />
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="10">
+
+                                <Image
+                                    Source="ico1.svg"
+                                    HeightRequest="72"
+                                    WidthRequest="72"
+                                    Aspect="AspectFit" />
+
+                                <Label
+                                    Text="Igreja"
+                                    Style="{StaticResource FuncaoLabel}" />
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- CULTOS -->
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 28"
+                            Padding="8"
+                            HeightRequest="155"
+                            Shadow="{Shadow Brush=#000000, Opacity=0.15, Radius=8, Offset='0,3'}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCultosClicked" />
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="10">
+
+                                <Image
+                                    Source="adoracao.svg"
+                                    HeightRequest="72"
+                                    WidthRequest="72"
+                                    Aspect="AspectFit" />
+
+                                <Label
+                                    Text="Cultos"
+                                    Style="{StaticResource FuncaoLabel}" />
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- BÍBLIA -->
+                        <Border
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 28"
+                            Padding="8"
+                            HeightRequest="155"
+                            Shadow="{Shadow Brush=#000000, Opacity=0.15, Radius=8, Offset='0,3'}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnBibliaCliked" />
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="10">
+
+                                <Image
+                                    Source="biblia.svg"
+                                    HeightRequest="72"
+                                    WidthRequest="72"
+                                    Aspect="AspectFit" />
+
+                                <Label
+                                    Text="Bíblia"
+                                    Style="{StaticResource FuncaoLabel}" />
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- CONTRIBUA -->
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 28"
+                            Padding="8"
+                            HeightRequest="155"
+                            Shadow="{Shadow Brush=#000000, Opacity=0.15, Radius=8, Offset='0,3'}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnContribuaClicked" />
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="10">
+
+                                <Image
+                                    Source="contribuicao.svg"
+                                    HeightRequest="72"
+                                    WidthRequest="72"
+                                    Aspect="AspectFit" />
+
+                                <Label
+                                    Text="Contribua"
+                                    Style="{StaticResource FuncaoLabel}" />
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- HINÁRIO -->
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 28"
+                            Padding="8"
+                            HeightRequest="155"
+                            Shadow="{Shadow Brush=#000000, Opacity=0.15, Radius=8, Offset='0,3'}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHinarioClicked" />
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="10">
+
+                                <Image
+                                    Source="hinos.svg"
+                                    HeightRequest="72"
+                                    WidthRequest="72"
+                                    Aspect="AspectFit" />
+
+                                <Label
+                                    Text="Hinário"
+                                    Style="{StaticResource FuncaoLabel}" />
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- EVENTOS -->
+                        <Border
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            BackgroundColor="White"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 28"
+                            Padding="8"
+                            HeightRequest="155"
+                            Shadow="{Shadow Brush=#000000, Opacity=0.15, Radius=8, Offset='0,3'}">
+
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEventosClicked" />
+                            </Border.GestureRecognizers>
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                HorizontalOptions="Center"
+                                Spacing="10">
+
+                                <!-- SÍMBOLO PARA TROCAR: adicionar aqui o SVG de eventos -->
+
+                                <Image
+                                    Source="calendario.svg"
+                                    HeightRequest="72"
+                                    WidthRequest="72"
+                                    Aspect="AspectFit" />
+
+                                <Label
+                                    Text="Eventos"
+                                    Style="{StaticResource FuncaoLabel}" />
+
+                            </VerticalStackLayout>
+                        </Border>
+
+                    </Grid>
+
+                    <!-- BANNER INSTITUCIONAL -->
+                    <Border
+                        BackgroundColor="#DCE6ED"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 28"
+                        Padding="20"
+                        Margin="0,15,0,10">
+
+                        <Grid ColumnDefinitions="*,Auto">
+
+                            <VerticalStackLayout
+                                VerticalOptions="Center"
+                                Spacing="7">
+
+                                <Label
+                                    Text="Visitante, vamos juntos?"
+                                    FontSize="27"
+                                    FontAttributes="Italic"
+                                    TextColor="#0B3048" />
+
+                                <Label
+                                    Text="Faça parte da nossa comunidade!"
+                                    FontSize="15"
+                                    TextColor="#0B3048" />
+
+                            </VerticalStackLayout>
+
+                            <Border
+                                Grid.Column="1"
+                                BackgroundColor="#0B3048"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 25"
+                                Padding="15,13"
+                                VerticalOptions="Center">
+
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnSaibaMaisClicked" />
+                                </Border.GestureRecognizers>
+-
+                                <Label
+                                    Text="Saiba mais"
+                                    TextColor="White"
+                                    FontSize="13" />
+                            </Border>
+
+                        </Grid>
+                    </Border>
+
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

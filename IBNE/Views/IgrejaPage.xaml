@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="IBNE.Views.IgrejaPage"
+    Title="Nossa Igreja"
+    BackgroundColor="#F4F7F9">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Imagem de destaque -->
+            <Grid HeightRequest="260">
+
+                <Image
+                    x:Name="ImagemDestaque"
+                    Aspect="AspectFill"
+                    BackgroundColor="#DCE6ED"/>
+
+            </Grid>
+
+            <!-- Apresentação institucional -->
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="20"
+                Margin="18,18,18,12"
+                Shadow="0,4,10,#30000000">
+
+                <VerticalStackLayout Spacing="10">
+
+                    <Label
+                        x:Name="NomeLabel"
+                        Text="IGREJA BATISTA NOVA ESPERANÇA"
+                        FontSize="22"
+                        FontAttributes="Bold"
+                        TextColor="#1684B9"/>
+
+                    <Label
+                        x:Name="CidadeLabel"
+                        Text="Santa Bárbara d'Oeste"
+                        FontSize="16"
+                        TextColor="#647987"/>
+
+                    <BoxView
+                        HeightRequest="2"
+                        WidthRequest="55"
+                        HorizontalOptions="Start"
+                        BackgroundColor="#1684B9"
+                        Margin="0,5,0,5"/>
+
+                    <Label
+                        Text="Sobre nós"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="#173D53"/>
+
+                    <Label
+                        x:Name="DescricaoLabel"
+                        FontSize="15"
+                        TextColor="#586873"
+                        LineBreakMode="WordWrap"
+                        LineHeight="1.4"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Redes sociais -->
+            <VerticalStackLayout
+                Margin="18,8,18,12"
+                Spacing="12">
+
+                <Label
+                    Text="Conecte-se conosco"
+                    FontSize="21"
+                    FontAttributes="Bold"
+                    TextColor="#173D53"
+                    Margin="3,0,0,2"/>
+
+                <!-- Instagram -->
+                <Border
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="15"
+                    Shadow="0,4,10,#30000000">
+
+                    <HorizontalStackLayout Spacing="15">
+
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="AbrirInsta_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+
+                        <Image
+                            Source="instalogo.svg"
+                            HeightRequest="38"
+                            WidthRequest="38"
+                            Aspect="AspectFit"/>
+
+                        <VerticalStackLayout
+                            VerticalOptions="Center"
+                            Spacing="2">
+
+                            <Label
+                                Text="Instagram"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#354B59"/>
+
+                            <Label
+                                Text="Acompanhe nossas publicações"
+                                FontSize="12"
+                                TextColor="#82919A"/>
+
+                        </VerticalStackLayout>
+
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- YouTube -->
+                <Border
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="15"
+                    Shadow="0,4,10,#30000000">
+
+                    <HorizontalStackLayout Spacing="15">
+
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="AbrirYoutube_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+
+                        <Image
+                            Source="youtube.svg"
+                            HeightRequest="38"
+                            WidthRequest="38"
+                            Aspect="AspectFit"/>
+
+                        <VerticalStackLayout
+                            VerticalOptions="Center"
+                            Spacing="2">
+
+                            <Label
+                                Text="YouTube"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#354B59"/>
+
+                            <Label
+                                Text="Assista aos nossos vídeos"
+                                FontSize="12"
+                                TextColor="#82919A"/>
+
+                        </VerticalStackLayout>
+
+                    </HorizontalStackLayout>
+                </Border>
+
+                <!-- Facebook -->
+                <Border
+                    BackgroundColor="White"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 14"
+                    Padding="15"
+                    Shadow="0,4,10,#30000000">
+
+                    <HorizontalStackLayout Spacing="15">
+
+                        <HorizontalStackLayout.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="AbrirFace_Tapped"/>
+                        </HorizontalStackLayout.GestureRecognizers>
+
+                        <Image
+                            Source="facelogo.svg"
+                            HeightRequest="38"
+                            WidthRequest="38"
+                            Aspect="AspectFit"/>
+
+                        <VerticalStackLayout
+                            VerticalOptions="Center"
+                            Spacing="2">
+
+                            <Label
+                                Text="Facebook"
+                                FontSize="16"
+                                FontAttributes="Bold"
+                                TextColor="#354B59"/>
+
+                            <Label
+                                Text="Veja nossas novidades"
+                                FontSize="12"
+                                TextColor="#82919A"/>
+
+                        </VerticalStackLayout>
+
+                    </HorizontalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+
+            <!-- Endereço -->
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Padding="18"
+                Margin="18,5,18,12"
+                Shadow="0,4,10,#30000000">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Onde estamos"
+                        FontSize="21"
+                        FontAttributes="Bold"
+                        TextColor="#173D53"/>
+
+                    <Grid
+                        ColumnDefinitions="55,*"
+                        ColumnSpacing="12">
+
+                        <Image
+                            Grid.Column="0"
+                            Source="mapalogo.svg"
+                            HeightRequest="48"
+                            WidthRequest="48"
+                            Aspect="AspectFit"
+                            VerticalOptions="Start"/>
+
+                        <VerticalStackLayout
+                            Grid.Column="1"
+                            Spacing="5">
+
+                            <Label
+                                Text="Nosso endereço"
+                                FontSize="15"
+                                FontAttributes="Bold"
+                                TextColor="#354B59"/>
+
+                            <Label
+                                x:Name="EnderecoLabel"
+                                FontSize="14"
+                                TextColor="#647987"
+                                LineBreakMode="WordWrap"/>
+
+                            <Button
+                                Text="Copiar endereço"
+                                Clicked="OnCopiarEnderecoClicked"
+                                BackgroundColor="#E8F3F8"
+                                TextColor="#1684B9"
+                                FontAttributes="Bold"
+                                FontSize="13"
+                                CornerRadius="10"
+                                HorizontalOptions="Start"
+                                Padding="14,8"
+                                Margin="0,5,0,0"/>
+
+                        </VerticalStackLayout>
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Mapa -->
+            <Border
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 18"
+                Margin="18,5,18,25"
+                BackgroundColor="White"
+                Shadow="0,4,10,#30000000">
+
+                <Grid HeightRequest="180">
+
+                    <Image
+                        Source="mapa.jpg"
+                        Aspect="AspectFill"/>
+
+                    <BoxView
+                        BackgroundColor="#55000000"/>
+
+                    <Button
+                        Text="Ver localização no mapa"
+                        FontSize="15"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        BackgroundColor="#1684B9"
+                        CornerRadius="12"
+                        Padding="18,12"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center"
+                        Clicked="MapaBtn_Clicked"/>
+
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

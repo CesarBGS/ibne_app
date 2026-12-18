@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="IBNE.Views.ContribuaPage"
+    Title="Contribua"
+    BackgroundColor="White">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="20">
+
+            <VerticalStackLayout Spacing="7">
+                <Label
+                    Text="Contribua com a IBNE"
+                    FontSize="27"
+                    FontAttributes="Bold"
+                    TextColor="#0B3048"/>
+
+                <Label
+                    Text="Sua contribuição ajuda a manter e fortalecer o trabalho da nossa igreja."
+                    FontSize="15"
+                    TextColor="#666666"/>
+            </VerticalStackLayout>
+
+            <Border
+                Padding="20"
+                Stroke="#DDDDDD"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 15">
+
+                <VerticalStackLayout Spacing="16">
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label
+                            Text="Contribuição via PIX"
+                            FontSize="21"
+                            FontAttributes="Bold"
+                            TextColor="#0B3048"/>
+
+                        <Label
+                            Text="Utilize os dados abaixo para realizar sua contribuição."
+                            FontSize="14"
+                            TextColor="#666666"/>
+                    </VerticalStackLayout>
+
+                    <BoxView
+                        HeightRequest="1"
+                        Color="#EEEEEE"/>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label
+                            Text="Igreja"
+                            FontSize="13"
+                            TextColor="#888888"/>
+
+                        <Label
+                            x:Name="NomeRecebedorLabel"
+                            Text="Igreja Batista Nova Esperança"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            TextColor="#0B3048"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="5">
+                        <Label
+                            Text="Chave PIX (CNPJ)"
+                            FontSize="13"
+                            TextColor="#888888"/>
+
+                        <Label
+                            x:Name="ChavePixLabel"
+                            Text="Carregando..."
+                            FontSize="19"
+                            FontAttributes="Bold"
+                            TextColor="#1684B9"/>
+                    </VerticalStackLayout>
+
+                    <Button
+                        x:Name="CopiarPixButton"
+                        Text="Copiar chave PIX"
+                        BackgroundColor="#1684B9"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="10"
+                        HeightRequest="52"
+                        Clicked="CopiarPixButton_Clicked"/>
+
+                    <Label
+                        x:Name="MensagemLabel"
+                        Text=""
+                        FontSize="13"
+                        TextColor="#16804A"
+                        HorizontalTextAlignment="Center"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="8">
+                <Label
+                    Text="Faça sua contribuição com alegria!"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    TextColor="#0B3048"
+                    HorizontalTextAlignment="Center"/>
+
+                <Label
+                    Text="Cada contribuição é importante para a continuidade das atividades e dos projetos da nossa igreja."
+                    FontSize="14"
+                    TextColor="#666666"
+                    HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

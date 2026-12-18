@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="IBNE.Views.HinarioPage"
+    Title="Hinário"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <ActivityIndicator
+            x:Name="Carregando"
+            Grid.Row="0"
+            IsRunning="True"
+            IsVisible="True"
+            Color="#1684B9"
+            Margin="0,8"/>
+
+        <WebView
+            x:Name="HinarioWebView"
+            Grid.Row="1"
+            Navigated="HinarioWebView_Navigated"/>
+
+    </Grid>
+</ContentPage>
